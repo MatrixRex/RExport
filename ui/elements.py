@@ -1,5 +1,4 @@
 import blf
-import math
 from .drawing import draw_text, draw_rounded_rect, draw_icon_hud
 from ..core.theme import Theme
 
@@ -93,24 +92,6 @@ class Label(UIElement):
     def set_text(self, text): self.text = text; self.update_dimensions()
     def draw(self):
         if self.visible: draw_text(self.text, self.x, self.y - self.height, size=self.size, color=self.color)
-
-class ProgressBar(UIElement):
-    def __init__(self, label="", width=204, height=22):
-        super().__init__()
-        self.label = label; self.width = width; self.height = height; self.value = 0.5
-        self.color_fill = Theme.COLOR_SUCCESS
-        self.color_bg = (0.2, 0.2, 0.2, 0.95)
-    def draw(self):
-        if not self.visible: return
-        radius = self.height / 2
-        draw_rounded_rect(self.x, self.y, self.width, self.height, self.color_bg, Theme.COLOR_BORDER, radius)
-        fill_w = self.width * max(0, min(1, self.value))
-        if fill_w > 2:
-            draw_rounded_rect(self.x, self.y, fill_w, self.height, self.color_fill, (0,0,0,0), min(radius, fill_w/2))
-        val_text = f"{self.label}: {int(self.value * 100)}%" if self.label else f"{int(self.value * 100)}%"
-        size = Theme.FONT_SIZE_NORMAL - 1
-        blf.size(0, size); tw, th = blf.dimensions(0, val_text)
-        draw_text(val_text, self.x + (self.width - tw)/2, self.y - self.height/2 - th/2 + 2, size=size)
 
 class MessageBox(UIElement):
     def __init__(self, text="", type='INFO', width=300, show_icon=True):

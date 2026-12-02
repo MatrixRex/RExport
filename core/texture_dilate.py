@@ -13,11 +13,14 @@ Applying a map (dilate_pixels) is one gather, cheap enough to run in worker thre
 through OpenImageIO, which Blender ships.
 """
 import hashlib
+import logging
 import os
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 _BIG = np.iinfo(np.int32).max
 _COARSE = 4
@@ -263,7 +266,7 @@ def _gpu_map(tris, width, height, keep_edge):
         index = texture_dilate_gpu.nearest_index(tris, width, height, keep_edge)
     except Exception as error:
         _gpu_failed = True
-        print(f"[RExport] GPU dilation unavailable, using the CPU from now on: {error}")
+        logger.warning("GPU dilation unavailable, using the CPU from now on: %s", error)
         return False
     if index is False:
         return False

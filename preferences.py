@@ -1,6 +1,9 @@
 import importlib
+import logging
 import bpy
 from bpy.props import BoolProperty, StringProperty
+
+logger = logging.getLogger(__name__)
 
 PANEL_CATEGORY_MAPPINGS = [
     ("export_panel", "REXPORT_PT_ExportManager", "category_rexport"),
@@ -32,9 +35,9 @@ def update_category_realtime(self, context):
                 try:
                     bpy.utils.register_class(cls)
                 except Exception as re_ex:
-                    print(f"[RExport] Error re-registering {class_name}: {re_ex}")
+                    logger.warning("Error re-registering %s: %s", class_name, re_ex)
         except Exception as e:
-            print(f"[RExport] Error in update_category_realtime for {class_name}: {e}")
+            logger.warning("Error in update_category_realtime for %s: %s", class_name, e)
 
     _redraw_areas({'VIEW_3D'})
 
@@ -56,9 +59,9 @@ def pre_apply_panel_categories():
                 cls = getattr(module, class_name)
                 cls.bl_category = custom_cat
             except Exception as ex:
-                print(f"[RExport] Failed to pre-set category for {class_name}: {ex}")
+                logger.warning("Failed to pre-set category for %s: %s", class_name, ex)
     except Exception as e:
-        print(f"[RExport] Error pre-applying panel categories: {e}")
+        logger.warning("Error pre-applying panel categories: %s", e)
 
 
 class RExportPreferences(bpy.types.AddonPreferences):

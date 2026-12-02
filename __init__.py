@@ -11,17 +11,6 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 
-bl_info = {
-    "name": "RExport",
-    "author": "MatrixRex",
-    "description": "Batch mesh exporter with collection overrides, texture copying, dilation, and Principled flattening",
-    "blender": (5, 2, 0),
-    "version": (0, 1, 0),
-    "location": "View3D > Sidebar > RExport / TopBar > RExport / Scene & Collection Properties",
-    "warning": "",
-    "category": "Import-Export",
-}
-
 from . import auto_load, properties
 
 auto_load.init()

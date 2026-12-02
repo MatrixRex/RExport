@@ -8,9 +8,12 @@ numbered version (Name_v002.png, Name_v003.png, ...), as the user picks.
 An image with unsaved edits in Blender is written from memory as a copy (save_copy), so the source on disk and
 the image's own saved state stay as they are.
 """
+import logging
 import os
 import re
 import shutil
+
+logger = logging.getLogger(__name__)
 
 _RECORD = "rex_texture_copy"
 _MTIME_TOLERANCE = 0.01
@@ -272,5 +275,5 @@ def save_copy_from_memory(img, target_path):
         img.save(filepath=target_path, save_copy=True)
         return os.path.isfile(target_path)
     except Exception as e:
-        print(f"[RExport] Couldn't write {img.name} from memory: {e}")
+        logger.warning("Couldn't write %s from memory: %s", img.name, e)
         return False

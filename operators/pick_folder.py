@@ -1,5 +1,8 @@
+import logging
 import bpy
 from bpy.props import StringProperty, BoolProperty
+
+logger = logging.getLogger(__name__)
 
 class REXPORT_OT_pick_folder(bpy.types.Operator):
     """Select a directory"""
@@ -49,7 +52,7 @@ class REXPORT_OT_pick_folder(bpy.types.Operator):
                 elif bpy.data.is_saved and bpy.data.filepath:
                     self.directory = bpy.path.abspath("//")
             except Exception as e:
-                print(f"[RExport] Error resolving path for pick_folder: {e}")
+                logger.warning("Error resolving path for pick_folder: %s", e)
                 
         context.window_manager.fileselect_add(self)
         return {'RUNNING_MODAL'}

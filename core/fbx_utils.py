@@ -6,7 +6,10 @@ to skip the Armature container while preserving the full bone hierarchy.
 
 Inspired by: https://github.com/A-Ribeiro/CustomBlenderFBXExporter
 """
+import logging
 import bpy
+
+logger = logging.getLogger(__name__)
 
 
 def _apply_fbx_patches():
@@ -98,19 +101,17 @@ def run_patched_fbx_export(context, **kwargs):
     originals = None
     try:
         originals = _apply_fbx_patches()
-        print("RExport: FBX patches applied (Remove Armature Root)")
+        logger.debug("FBX patches applied (Remove Armature Root)")
         bpy.ops.export_scene.fbx(**kwargs)
-        print("RExport: FBX export completed with patches")
+        logger.debug("FBX export completed with patches")
     except Exception as e:
-        print(f"RExport Error in patched FBX export: {e}")
-        import traceback
-        traceback.print_exc()
+        logger.warning("Error in patched FBX export: %s", e, exc_info=True)
         # Fallback to standard export
-        print("RExport: Falling back to standard FBX export")
+        logger.warning("Falling back to standard FBX export")
         if originals:
             _restore_fbx_patches(originals)
         bpy.ops.export_scene.fbx(**kwargs)
     finally:
         if originals:
             _restore_fbx_patches(originals)
-            print("RExport: FBX patches restored")
+            logger.debug("FBX patches restored")

@@ -1,5 +1,8 @@
+import logging
 import os
 import bpy
+
+logger = logging.getLogger(__name__)
 
 FORMAT_EXTENSIONS = {
     'BMP': '.bmp',
@@ -148,10 +151,10 @@ def _save_memory_image_to_disk(img, target_path):
             if os.path.isfile(target_path):
                 return True
         except Exception as e:
-            print(f"[RExport] save_render failed for {img.name}: {e}")
+            logger.warning("save_render failed for %s: %s", img.name, e)
             
     except Exception as e:
-        print(f"[RExport] Failed to save image {img.name} to {target_path}: {e}")
+        logger.warning("Failed to save image %s to %s: %s", img.name, target_path, e)
         
     return False
 

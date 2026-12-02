@@ -136,8 +136,11 @@ def register():
         bpy.app.handlers.load_post.append(on_file_load)
 
 def unregister():
+    from .drawing import clear_gpu_cache
+
     manager = OverlayManager()
     manager.clear()
+    clear_gpu_cache()
     if bpy.app.timers.is_registered(manager._check_timeouts):
         bpy.app.timers.unregister(manager._check_timeouts)
     if on_file_load in bpy.app.handlers.load_post:

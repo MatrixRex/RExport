@@ -1,9 +1,13 @@
-import bpy
+import ast
+import logging
 import os
+
+import bpy
 from bpy.types import Operator
-from bpy.props import StringProperty
 
 from ..core import export_overrides as exp_core
+
+logger = logging.getLogger(__name__)
 
 # Forward helper names for compatibility
 has_any_override = exp_core.has_any_override
@@ -66,7 +70,7 @@ class REXPORT_OT_Export(Operator):
                     o.select_set(True)
                     valid_objs.append(o)
                 except Exception as e:
-                    print(f"Skipping selection for {o.name}: {e}")
+                    logger.warning("Skipping selection for %s: %s", o.name, e)
             
             if not valid_objs:
                 continue
@@ -94,7 +98,7 @@ class REXPORT_OT_Export(Operator):
                                 try:
                                     bpy.ops.object.modifier_apply(modifier=mod.name)
                                 except Exception as e:
-                                    print(f"Could not apply modifier {mod.name} on {dup_o.name}: {e}")
+                                    logger.warning("Could not apply modifier %s on %s: %s", mod.name, dup_o.name, e)
                         dup_o.select_set(False)
                     
                     bpy.ops.object.select_all(action='DESELECT')
@@ -119,7 +123,7 @@ class REXPORT_OT_Export(Operator):
                         try:
                             o.select_set(True)
                         except Exception as e:
-                            print(f"Skipping selection for {o.name}: {e}")
+                            logger.warning("Skipping selection for %s: %s", o.name, e)
 
             # Sort by hierarchy depth (root first) to ensure parents are reset before children
             def get_obj_depth(obj):
@@ -206,7 +210,7 @@ class REXPORT_OT_Export(Operator):
                                 # Move to world origin (0,0,0) with identity rotation, preserving scale
                                 o.matrix_world = mathutils.Matrix.LocRotScale((0, 0, 0), mathutils.Quaternion((1, 0, 0, 0)), scl)
                             except Exception as e:
-                                print(f"Failed to reset transform for collection member {o.name}: {e}")
+                                logger.warning("Failed to reset transform for collection member %s: %s", o.name, e)
                 else:
                     # For OBJECTS or PARENTS mode, or if no collection is found:
                     # Move every root object in the group to origin individually.
@@ -220,7 +224,7 @@ class REXPORT_OT_Export(Operator):
                             _, _, scl = o.matrix_world.decompose()
                             o.matrix_world = mathutils.Matrix.LocRotScale((0, 0, 0), mathutils.Quaternion((1, 0, 0, 0)), scl)
                         except Exception as e:
-                            print(f"Failed to reset transform for {o.name}: {e}")
+                            logger.warning("Failed to reset transform for %s: %s", o.name, e)
                 
                 # Ensure children transforms are updated based on moved parents before export
                 context.view_layer.update()
@@ -236,7 +240,7 @@ class REXPORT_OT_Export(Operator):
                 bpy.ops.object.select_all(action='DESELECT')
                 for o in valid_objs:
                     try: o.select_set(True)
-                    except: pass
+                    except Exception: pass
 
                 if needs_pre_rotation:
                     for o in valid_objs:
@@ -287,7 +291,7 @@ class REXPORT_OT_Export(Operator):
                     bpy.ops.object.select_all(action='DESELECT')
                     for o in valid_objs:
                         try: o.select_set(True)
-                        except: pass
+                        except Exception: pass
 
                     if needs_pre_scale:
                         # Finalize Step: Bring the object back to 1.0 applied
@@ -303,7 +307,7 @@ class REXPORT_OT_Export(Operator):
                         try:
                             o.matrix_world = mat
                         except Exception as e:
-                            print(f"Failed to restore transform for {o.name}: {e}")
+                            logger.warning("Failed to restore transform for %s: %s", o.name, e)
                     
                     # Ensure children transforms are updated after restoring parents
                     context.view_layer.update()
@@ -316,21 +320,21 @@ class REXPORT_OT_Export(Operator):
                             o.name = orig_obj_name
                             o.data.name = orig_data_name
                         except Exception as e:
-                            print(f"Failed to restore armature name: {e}")
+                            logger.warning("Failed to restore armature name: %s", e)
                     
                     # Restore clashing items (in reverse to avoid chain collisions)
                     for item, orig_name in reversed(clash_backups):
                         try:
                             item.name = orig_name
                         except Exception as e:
-                            print(f"Failed to restore clashing name: {e}")
+                            logger.warning("Failed to restore clashing name: %s", e)
                 
                 # --- Restore Armature Pose Position ---
                 for o, orig_pos in saved_armature_pose_position.items():
                     try:
                         o.data.pose_position = orig_pos
                     except Exception as e:
-                        print(f"Failed to restore armature pose position: {e}")
+                        logger.warning("Failed to restore armature pose position: %s", e)
 
                 # --- Clean up Temporary Single Mesh Object ---
                 if temp_single_mesh_objs:
@@ -341,27 +345,27 @@ class REXPORT_OT_Export(Operator):
                             if t_mesh and t_mesh.users == 0:
                                 bpy.data.meshes.remove(t_mesh)
                         except Exception as e:
-                            print(f"Failed to remove temporary single mesh object: {e}")
+                            logger.warning("Failed to remove temporary single mesh object: %s", e)
 
         # Restore
         bpy.ops.object.select_all(action='DESELECT')
         for o in orig_selection:
             try: o.select_set(True)
-            except: pass
+            except Exception: pass
         context.view_layer.objects.active = orig_active
         
         if orig_mode != 'OBJECT':
             try:
                 bpy.ops.object.mode_set(mode=orig_mode)
             except Exception as e:
-                print(f"Failed to restore mode {orig_mode}: {e}")
+                logger.warning("Failed to restore mode %s: %s", orig_mode, e)
 
         # Detailed console output
-        print("\n--- RExport Summary ---")
+        logger.debug("--- RExport Summary ---")
         for name, data in export_groups.items():
             objs_names = ", ".join([o.name for o in data['objects']])
-            print(f"Exported: {name} -> {data['path']} (Objects: {objs_names})")
-        print("--------------------------------\n")
+            logger.debug("Exported: %s -> %s (Objects: %s)", name, data['path'], objs_names)
+        logger.debug("--------------------------------")
 
 
         self.report({'INFO'}, f"Batch Export Finished. Exported {len(export_groups)} items.")
@@ -371,13 +375,10 @@ class REXPORT_OT_Export(Operator):
         if preset_name == 'NONE':
             return {}
             
-        import os
-        import bpy
-        
         fmt_folder = {
             'FBX': "export_scene.fbx",
             'GLTF': "export_scene.gltf",
-            'OBJ': "export_scene.obj"
+            'OBJ': "wm.obj_export"
         }.get(fmt)
         
         if not fmt_folder:
@@ -410,41 +411,15 @@ class REXPORT_OT_Export(Operator):
                                 continue
                                 
                             try:
-                                val = eval(val_str, {"__builtins__": None}, {})
+                                val = ast.literal_eval(val_str)
                                 args[prop] = val
-                            except:
+                            except (ValueError, SyntaxError):
                                 if val_str.startswith("'") or val_str.startswith('"'):
                                     args[prop] = val_str.strip("'\"")
         except Exception as e:
-            print(f"Error parsing preset {preset_name}: {e}")
+            logger.warning("Error parsing preset %s: %s", preset_name, e)
             
         return args
-
-class REXPORT_OT_BrowseExportPath(Operator):
-    bl_idname = "rexport.browse_export_path"
-    bl_label = "Browse"
-    
-    directory: StringProperty(subtype='DIR_PATH')
-    target: StringProperty() # 'SCENE', 'COLLECTION'
-    target_name: StringProperty() # Name of the collection
-    
-    def execute(self, context):
-        if self.target == 'SCENE':
-            context.scene.rex_export_settings.export_path = self.directory
-        elif self.target == 'COLLECTION':
-            name = self.target_name
-            coll = bpy.data.collections.get(name) or context.view_layer.active_layer_collection.collection
-            if coll:
-                coll.rex_export_overrides.export_path = self.directory
-                coll.rex_export_overrides.override_path = True
-            else:
-                self.report({'ERROR'}, "No valid collection found.")
-                return {'CANCELLED'}
-        return {'FINISHED'}
-
-    def invoke(self, context, event):
-        context.window_manager.fileselect_add(self)
-        return {'RUNNING_MODAL'}
 
 class REXPORT_OT_OpenExportFolder(Operator):
     bl_idname = "rexport.open_export_folder"
@@ -695,7 +670,7 @@ class REXPORT_OT_CopyTextures(Operator):
                                 continue
                                 
                 if not src_path or not os.path.isfile(src_path):
-                    print(f"[RExport] Texture could not be found or extracted: {img.name} ({img.filepath})")
+                    logger.warning("Texture could not be found or extracted: %s (%s)", img.name, img.filepath)
                     missing_count += 1
                     continue
                     

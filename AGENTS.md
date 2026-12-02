@@ -42,4 +42,4 @@ python E:\Nazmul\RexToolsBlender\.agent\scripts\blender_test.py run .agent/scrip
 
 ## Versioning
 
-Never bump versions or write a changelog until the user confirms the work is tested in Blender. Keep `__init__.py` `bl_info["version"]` and `blender_manifest.toml` `version` in sync (SemVer).
+Never bump versions or write a changelog until the user confirms the work is tested in Blender. Keep `blender_manifest.toml` `version` updated using SemVer.

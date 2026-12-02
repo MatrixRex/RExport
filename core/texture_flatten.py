@@ -1,10 +1,13 @@
 import contextlib
+import logging
 import os
 
 import bpy
 import numpy as np
 
 from . import fast_png, texture_flatten_math
+
+logger = logging.getLogger(__name__)
 
 
 def principled(material):
@@ -156,7 +159,7 @@ def _math_maps(shader, maps, uv_name, directory, stem, settings):
             texture_flatten_math.flatten(shader, channel, size, uv_name, path, cache)
             results[channel] = (channel, path, size)
         except texture_flatten_math.Unsupported as reason:
-            print(f"[RExport] Baking {stem} {channel}: {reason}")
+            logger.debug("Baking %s %s: %s", stem, channel, reason)
     return results
 
 

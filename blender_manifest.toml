@@ -3,9 +3,10 @@ schema_version = "1.0.0"
 id = "rexport"
 version = "0.1.0"
 name = "RExport"
-tagline = "Batch mesh exporter with collection overrides, texture copying, dilation, and Principled flattening"
+tagline = "Batch mesh exporter with collection overrides and texture tools"
 maintainer = "MatrixRex"
 type = "add-on"
+# website = "https://github.com/<owner>/<repo>"
 
 tags = ["Import-Export", "User Interface"]
 
@@ -13,6 +14,9 @@ blender_version_min = "5.2.0"
 
 license = [
   "SPDX:GPL-3.0-or-later",
+]
+copyright = [
+  "2025-2026 MatrixRex",
 ]
 
 [permissions]

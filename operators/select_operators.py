@@ -44,7 +44,7 @@ class REXPORT_OT_SelectByName(Operator):
                 bpy.ops.object.select_all(action='DESELECT')
                 for o in coll.all_objects:
                     try: o.select_set(True)
-                    except: pass
+                    except RuntimeError: pass
                 if coll.all_objects:
                     context.view_layer.objects.active = coll.all_objects[0]
                     

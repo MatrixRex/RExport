@@ -23,7 +23,7 @@ def get_export_presets(format_str):
     elif fmt == 'gltf':
         folder = "export_scene.gltf"
     elif fmt == 'obj':
-        folder = "export_scene.obj"
+        folder = "wm.obj_export"
     else:
         return presets
 
