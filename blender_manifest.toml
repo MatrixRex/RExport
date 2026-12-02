@@ -1,0 +1,34 @@
+schema_version = "1.0.0"
+
+id = "rexport"
+version = "0.1.0"
+name = "RExport"
+tagline = "Batch mesh exporter with collection overrides, texture copying, dilation, and Principled flattening"
+maintainer = "MatrixRex"
+type = "add-on"
+
+tags = ["Import-Export", "User Interface"]
+
+blender_version_min = "5.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+[permissions]
+files = "Export meshes and copy or flatten textures to disk"
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/.github/",
+  "/.vscode/",
+  "/.agent/",
+  "/docs/",
+  "/*.zip",
+  "/*.blend",
+  "/*.blend1",
+  "/.gitignore",
+  "/AGENTS.md",
+]
