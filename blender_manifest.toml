@@ -1,12 +1,12 @@
 schema_version = "1.0.0"
 
 id = "rexport"
-version = "0.1.0"
+version = "1.0.0"
 name = "RExport"
 tagline = "Batch mesh exporter with collection overrides and texture tools"
 maintainer = "MatrixRex"
 type = "add-on"
-# website = "https://github.com/<owner>/<repo>"
+website = "https://github.com/MatrixRex/RExport"
 
 tags = ["Import-Export", "User Interface"]
 

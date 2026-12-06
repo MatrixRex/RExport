@@ -22,5 +22,7 @@ A standalone Blender 5.2+ extension for batch mesh exporting and export-ready te
 
 ## Installation
 
-1. Download the `rexport-<version>.zip` release archive (or build locally with `python .github/scripts/build_extension.py`).
+**Requirements**: Blender 5.2+
+
+1. Download the `rexport-<version>.zip` archive from the [GitHub Releases](https://github.com/MatrixRex/RExport/releases) page (or build locally with `python .github/scripts/build_extension.py`).
 2. In Blender 5.2+, open **Edit → Preferences → Get Extensions → Install from Disk...** and select the `.zip` file.
