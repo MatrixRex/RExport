@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RExport — Batch Mesh &amp; Texture Exporter for Blender 5.2+</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "SF Pro Text", Roboto, Helvetica, Arial, sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI Display", Inter, "SF Pro Display", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+
+      --bg: #0D0F14;
+      --grid-line: rgba(255, 255, 255, 0.044);
+      --grid-glow: rgba(37, 94, 196, 0.14);
+      --bezel-outer: rgba(255, 255, 255, 0.028);
+      --bezel-ring: rgba(255, 255, 255, 0.095);
+      --surface: #141821;
+      --surface-2: #1A1F2B;
+      --surface-3: #222836;
+      --nav-bg: rgba(16, 20, 29, 0.84);
+      --nav-border: rgba(255, 255, 255, 0.12);
+
+      --ink: #F2F5FA;
+      --ink-2: #B6C0D2;
+      --ink-3: #8D98AD;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+
+      --accent: #255EC4;
+      --accent-hover: #1E4FA8;
+      --accent-ink: #82B5FF;
+      --accent-soft: rgba(37, 94, 196, 0.18);
+      --accent-ring: rgba(130, 181, 255, 0.42);
+
+      --green-ink: #6FE3B0;
+      --green-soft: rgba(111, 227, 176, 0.12);
+      --amber-ink: #F2B56B;
+      --amber-soft: rgba(242, 181, 107, 0.13);
+
+      --shadow-float: 0 18px 46px rgba(0, 0, 0, 0.48);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #F5F7FB;
+        --grid-line: rgba(15, 23, 42, 0.052);
+        --grid-glow: rgba(29, 78, 216, 0.08);
+        --bezel-outer: rgba(15, 23, 42, 0.028);
+        --bezel-ring: rgba(15, 23, 42, 0.105);
+        --surface: #FFFFFF;
+        --surface-2: #EEF1F7;
+        --surface-3: #E3E8F2;
+        --nav-bg: rgba(255, 255, 255, 0.88);
+        --nav-border: rgba(15, 23, 42, 0.11);
+
+        --ink: #111622;
+        --ink-2: #3A4559;
+        --ink-3: #525E73;
+        --line: rgba(15, 23, 42, 0.09);
+        --line-strong: rgba(15, 23, 42, 0.18);
+
+        --accent: #1D4ED8;
+        --accent-hover: #173EAD;
+        --accent-ink: #1D4ED8;
+        --accent-soft: rgba(29, 78, 216, 0.10);
+        --accent-ring: rgba(29, 78, 216, 0.30);
+
+        --green-ink: #0F6B46;
+        --green-soft: rgba(15, 107, 70, 0.10);
+        --amber-ink: #9A4A06;
+        --amber-soft: rgba(154, 74, 6, 0.10);
+
+        --shadow-float: 0 16px 40px rgba(15, 23, 42, 0.12);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --bg: #F5F7FB;
+      --grid-line: rgba(15, 23, 42, 0.052);
+      --grid-glow: rgba(29, 78, 216, 0.08);
+      --bezel-outer: rgba(15, 23, 42, 0.028);
+      --bezel-ring: rgba(15, 23, 42, 0.105);
+      --surface: #FFFFFF;
+      --surface-2: #EEF1F7;
+      --surface-3: #E3E8F2;
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --nav-border: rgba(15, 23, 42, 0.11);
+
+      --ink: #111622;
+      --ink-2: #3A4559;
+      --ink-3: #525E73;
+      --line: rgba(15, 23, 42, 0.09);
+      --line-strong: rgba(15, 23, 42, 0.18);
+
+      --accent: #1D4ED8;
+      --accent-hover: #173EAD;
+      --accent-ink: #1D4ED8;
+      --accent-soft: rgba(29, 78, 216, 0.10);
+      --accent-ring: rgba(29, 78, 216, 0.30);
+
+      --green-ink: #0F6B46;
+      --green-soft: rgba(15, 107, 70, 0.10);
+      --amber-ink: #9A4A06;
+      --amber-soft: rgba(154, 74, 6, 0.10);
+
+      --shadow-float: 0 16px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) var(--bg);
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface-3);
+      border-radius: 999px;
+      border: 2px solid var(--bg);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ink-3);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Faint architectural grid backdrop */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 52px 52px;
+      -webkit-mask-image: radial-gradient(ellipse 92% 84% at 50% 24%, #000 50%, rgba(0, 0, 0, 0.25) 100%);
+      mask-image: radial-gradient(ellipse 92% 84% at 50% 24%, #000 50%, rgba(0, 0, 0, 0.25) 100%);
+    }
+
+    .grid-glow {
+      position: fixed;
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1100px, 95vw);
+      height: 440px;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(closest-side, var(--grid-glow), transparent 72%);
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      transition: color 180ms var(--ease-out);
+    }
+    a:hover {
+      color: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-ink);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 13px;
+      transition: top 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+    .skip-link:hover {
+      color: #FFFFFF;
+      background: var(--accent-hover);
+    }
+    .skip-link:focus {
+      top: 14px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding-left: clamp(16px, 3vw, 32px);
+      padding-right: clamp(16px, 3vw, 32px);
+    }
+
+    .ico {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .ico-sm {
+      width: 15px;
+      height: 15px;
+    }
+    .ico-lg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Floating pill navigation */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      padding: 14px clamp(16px, 3vw, 32px) 0;
+      pointer-events: none;
+    }
+
+    .nav-pill {
+      pointer-events: auto;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 7px 8px 7px 12px;
+      border-radius: 999px;
+      background: var(--nav-bg);
+      border: 1px solid var(--nav-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      flex: none;
+    }
+    .brand:hover {
+      color: var(--ink);
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+    .theme-btn:hover {
+      background: var(--surface-3);
+      color: var(--ink);
+    }
+
+    /* Button-in-button pill CTA */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 6px 6px 6px 16px;
+      min-height: 40px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+    .btn-primary-lg {
+      min-height: 44px;
+      padding: 6px 7px 6px 18px;
+      font-size: 14px;
+    }
+
+    .cta-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 220ms var(--ease-out), background-color 220ms var(--ease-out);
+    }
+    .btn-primary:hover .cta-dot {
+      transform: translateX(1px);
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-price-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: clamp(28px, 4vw, 48px);
+      padding-bottom: clamp(44px, 5vw, 72px);
+    }
+
+    .hero-head {
+      max-width: 780px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+
+    .hero-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.6vw, 56px);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 auto 24px;
+      font-size: clamp(14.5px, 1.3vw, 17px);
+      color: var(--ink-2);
+      max-width: 640px;
+      line-height: 1.5;
+    }
+
+    /* Compact PWYW Checkout Dock */
+    .pwyw-dock {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      margin-bottom: 16px;
+      max-width: 100%;
+    }
+
+    .chip-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-2);
+    }
+
+    .chip-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-3);
+      color: var(--ink);
+    }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .chip-btn[aria-pressed="true"]:hover {
+      background: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    .price-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 11px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+    .price-field:focus-within {
+      border-color: var(--accent-ink);
+    }
+    .price-prefix {
+      color: var(--ink-3);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .price-input {
+      width: 46px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .price-input::-webkit-inner-spin-button,
+    .price-input::-webkit-outer-spin-button {
+      opacity: 0.4;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .trust-item .ico {
+      color: var(--accent-ink);
+    }
+
+    /* Waitlist hidden once launched */
+    html[data-gumroad-launched] .waitlist-box {
+      display: none;
+    }
+    .waitlist-box {
+      margin: 18px auto 0;
+      max-width: 460px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .waitlist-input {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    /* Double-Bezel Cinema Frame */
+    .bezel-outer {
+      padding: 8px;
+      border-radius: 26px;
+      background: var(--bezel-outer);
+      border: 1px solid var(--bezel-ring);
+    }
+
+    .bezel-inner {
+      border-radius: 18px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .cover-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 13px;
+      background: #0B0D12;
+      cursor: zoom-in;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-trigger img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 380ms var(--ease-out);
+    }
+    .cover-trigger:hover img,
+    .cover-trigger:focus-visible img {
+      transform: scale(1.012);
+    }
+
+    .zoom-badge {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(13, 15, 20, 0.82);
+      color: #F2F5FA;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+      pointer-events: none;
+    }
+    .cover-trigger:hover .zoom-badge,
+    .cover-trigger:focus-visible .zoom-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 4-up Icon Capability Strip below Hero Image */
+    .cap-strip {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cap-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .cap-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .cap-text {
+      min-width: 0;
+    }
+    .cap-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .cap-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      line-height: 1.3;
+    }
+
+    /* Sections */
+    .hero,
+    .sec {
+      scroll-margin-top: 90px;
+    }
+
+    .sec {
+      padding-top: clamp(44px, 5vw, 72px);
+      padding-bottom: clamp(16px, 2vw, 28px);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 20px;
+    }
+    .sec-title {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .sec-title .ico {
+      color: var(--accent-ink);
+      width: 24px;
+      height: 24px;
+    }
+    .sec-note {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    /* Image-Heavy Showcase Gallery */
+    .showcase-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .showcase-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .plate-bar {
+      padding: 14px 12px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+    }
+
+    .plate-title {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .plate-title .ico {
+      color: var(--accent-ink);
+      width: 19px;
+      height: 19px;
+    }
+
+    .plate-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag-chip .ico {
+      color: var(--accent-ink);
+    }
+
+    a.btn-primary,
+    a.btn-primary:hover {
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-3);
+      color: var(--ink);
+    }
+
+    /* Blend-file persistence callout */
+    .persist-card {
+      padding: clamp(22px, 3vw, 32px);
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .persist-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+    }
+    .persist-desc {
+      margin: 0;
+      max-width: 780px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+    .persist-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Feature requests section */
+    .req-card {
+      padding: clamp(22px, 3vw, 32px);
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 28px;
+    }
+    .req-copy {
+      max-width: 660px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .req-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+    .req-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 4-Step Icon Install Strip */
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .install-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .install-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .install-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .install-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .install-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 650;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .install-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    /* Compact FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-q-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .faq-q-left .ico {
+      color: var(--accent-ink);
+    }
+    .faq-chev {
+      transition: transform 220ms var(--ease-out);
+      color: var(--ink-3);
+    }
+    .faq-item[open] .faq-chev {
+      transform: rotate(180deg);
+    }
+    .faq-ans {
+      padding: 0 18px 16px 46px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Closing Download Dock */
+    .close-dock {
+      margin-top: clamp(32px, 4vw, 56px);
+      margin-bottom: 36px;
+    }
+    .close-card {
+      padding: clamp(20px, 3vw, 30px);
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 28px;
+    }
+    .close-id {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    .close-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      object-fit: cover;
+      border: 1px solid var(--line-strong);
+      flex: none;
+    }
+    .close-title {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .close-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .close-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer {
+      padding: 0 0 42px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Lightbox */
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 3vw, 32px);
+      background: rgba(8, 10, 14, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .lb[data-open="true"] {
+      display: flex;
+    }
+    .lb-frame {
+      width: min(1160px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #F2F5FA;
+    }
+    .lb-cap {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .lb-ctrls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lb-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .lb-img {
+      width: 100%;
+      height: auto;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0B0D12;
+    }
+
+    /* Live toast notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-float);
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+    .toast[data-show="true"] {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .cap-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .install-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .showcase-pair {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cap-strip,
+      .install-grid {
+        grid-template-columns: 1fr;
+      }
+      .pwyw-dock {
+        border-radius: 20px;
+        width: 100%;
+      }
+      .theme-label {
+        display: none;
+      }
+      .bezel-outer {
+        padding: 5px;
+        border-radius: 18px;
+      }
+      .bezel-inner {
+        border-radius: 13px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="grid-glow" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-shell">
+    <div class="nav-wrap">
+      <nav class="nav-pill" aria-label="Primary">
+        <a class="brand" href="#top">
+          <img class="brand-icon" src="https://public-files.gumroad.com/r1h1dmkixgqimzlac0r267w8wyxc" alt="RExport icon" width="30" height="30">
+          <span>RExport</span>
+        </a>
+
+        <div class="nav-links">
+          <a class="nav-link" href="#showcase">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg>
+            <span>Showcase</span>
+          </a>
+          <a class="nav-link" href="#install">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Install</span>
+          </a>
+          <a class="nav-link" href="#requests">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="10" y1="10" x2="14" y2="10"/></svg>
+            <span>Requests</span>
+          </a>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme">
+            <svg id="theme-ico-sun" class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <span id="theme-label" class="theme-label">Light</span>
+          </button>
+          <button type="button" class="btn-primary" data-gumroad-action="buy">
+            <span>Get RExport</span>
+            <span class="cta-dot" aria-hidden="true">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <main id="main">
+      <!-- HERO -->
+      <section id="top" class="hero wrap">
+        <header class="hero-head">
+          <h1 class="hero-title">Batch export Blender scenes in one click.</h1>
+          <p class="hero-sub">FBX, glTF &amp; OBJ · Export paths &amp; settings saved inside your .blend file · Per-collection overrides · UV dilation</p>
+
+          <div class="pwyw-dock" role="group" aria-label="Pay what you want checkout">
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-price="0" aria-pressed="true">$0 Free</button>
+              <button type="button" class="chip-btn" data-price="5" aria-pressed="false">$5</button>
+              <button type="button" class="chip-btn" data-price="10" aria-pressed="false">$10</button>
+              <button type="button" class="chip-btn" data-price="25" aria-pressed="false">$25</button>
+            </div>
+            <label class="price-field">
+              <span class="price-prefix">$</span>
+              <input id="gr-price-hero" class="price-input" type="number" min="0" step="1" value="0" aria-label="Price in USD">
+            </label>
+            <button type="button" id="gr-buy-hero" class="btn-primary btn-primary-lg">
+              <span>Download RExport</span>
+              <span class="btn-price-pill" data-gumroad-field="price">$0+</span>
+              <span class="cta-dot" aria-hidden="true">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="trust-strip">
+            <span class="trust-item">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              <span>Blender 5.2+</span>
+            </span>
+            <span class="trust-item">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>76.1 KB ZIP</span>
+            </span>
+            <span class="trust-item">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span>GPL-3.0</span>
+            </span>
+            <span class="trust-item">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span><span data-gumroad-field="rating">Be the first to review</span> (<span data-gumroad-field="review-count">PWYW</span>)</span>
+            </span>
+          </div>
+
+          <form class="waitlist-box" data-gumroad-waitlist>
+            <input class="waitlist-input" type="email" required placeholder="you@studio.com" aria-label="Email for release notification">
+            <button type="submit" class="btn-primary">
+              <span>Notify me</span>
+              <span class="cta-dot" aria-hidden="true">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </button>
+          </form>
+        </header>
+
+        <!-- Giant Cinema Cover Frame -->
+        <div class="bezel-outer">
+          <div class="bezel-inner">
+            <button type="button" class="cover-trigger" data-lb-index="0" aria-label="Expand hero RExport showcase cover">
+              <img src="https://public-files.gumroad.com/ucqeknme0kvugb0jnncsmbjcy0b3" alt="RExport featured showcase inside Blender 3D Viewport" width="1920" height="1080">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                <span>Zoom 1920×1080</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Crisp Icon Pills -->
+        <div class="cap-strip">
+          <div class="cap-pill">
+            <div class="cap-icon-box" aria-hidden="true">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg>
+            </div>
+            <div class="cap-text">
+              <span class="cap-title">Batch Export</span>
+              <span class="cap-sub">FBX · glTF · OBJ</span>
+            </div>
+          </div>
+          <div class="cap-pill">
+            <div class="cap-icon-box" aria-hidden="true">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+            </div>
+            <div class="cap-text">
+              <span class="cap-title">Collection Overrides</span>
+              <span class="cap-sub">Per-target rules</span>
+            </div>
+          </div>
+          <div class="cap-pill">
+            <div class="cap-icon-box" aria-hidden="true">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+            <div class="cap-text">
+              <span class="cap-title">UV Dilation</span>
+              <span class="cap-sub">Substance-style fill</span>
+            </div>
+          </div>
+          <div class="cap-pill">
+            <div class="cap-icon-box" aria-hidden="true">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 8h7"/><path d="M12 16h7"/></svg>
+            </div>
+            <div class="cap-text">
+              <span class="cap-title">Flatten PBR</span>
+              <span class="cap-sub">Math + Cycles bake</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOWCASE GALLERY -->
+      <section id="showcase" class="sec wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <span>Inside Blender</span>
+          </h2>
+          <p class="sec-note">Click any cover plate to inspect at full 1920×1080</p>
+        </div>
+
+        <div class="showcase-stack">
+          <!-- Plate 1: Full-width Overview -->
+          <div class="bezel-outer">
+            <article class="bezel-inner">
+              <button type="button" class="cover-trigger" data-lb-index="1" aria-label="Expand Batch Export and Live Preview cover">
+                <img src="https://public-files.gumroad.com/p3qbar831xv1dzi0qrqch6oqc53y" alt="RExport overview panel with global configuration and live export preview" width="1920" height="1080">
+                <span class="zoom-badge" aria-hidden="true">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span>Expand</span>
+                </span>
+              </button>
+              <div class="plate-bar">
+                <h3 class="plate-title">
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg>
+                  <span>Batch Export &amp; Live Preview</span>
+                </h3>
+                <div class="plate-chips">
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Collections · Parents · Objects</span>
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v8l-4 4"/><path d="M12 15l4 4"/><path d="M7 11h10"/></svg>Shared Armature</span>
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Single Mesh Merge</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Plate 2 & 3: Wide 2-Up -->
+          <div class="showcase-pair">
+            <div class="bezel-outer">
+              <article class="bezel-inner">
+                <button type="button" class="cover-trigger" data-lb-index="2" aria-label="Expand Collection Overrides cover">
+                  <img src="https://public-files.gumroad.com/jpbcj5o5rhcjg1bcx4734tieu6sf" alt="Per-collection export path, format, and preset overrides" width="1920" height="1080">
+                  <span class="zoom-badge" aria-hidden="true">
+                    <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    <span>Expand</span>
+                  </span>
+                </button>
+                <div class="plate-bar">
+                  <h3 class="plate-title">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+                    <span>Collection Overrides</span>
+                  </h3>
+                  <div class="plate-chips">
+                    <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Path &amp; Format</span>
+                    <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Per-Target Preset</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="bezel-outer">
+              <article class="bezel-inner">
+                <button type="button" class="cover-trigger" data-lb-index="5" aria-label="Expand Top Bar Quick Export cover">
+                  <img src="https://public-files.gumroad.com/jffs6xryrne19tqo6qwv421w9t09" alt="Top bar quick export button and dialog in Blender 3D Viewport" width="1920" height="1080">
+                  <span class="zoom-badge" aria-hidden="true">
+                    <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    <span>Expand</span>
+                  </span>
+                </button>
+                <div class="plate-bar">
+                  <h3 class="plate-title">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>Top Bar Quick Export</span>
+                  </h3>
+                  <div class="plate-chips">
+                    <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="8" x2="21" y2="8"/></svg>Viewport Header</span>
+                    <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>One-Click Trigger</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Plate 4: Full-width Texture Copy & UV Dilation -->
+          <div class="bezel-outer">
+            <article class="bezel-inner">
+              <button type="button" class="cover-trigger" data-lb-index="3" aria-label="Expand Texture Copy and UV Dilation cover">
+                <img src="https://public-files.gumroad.com/bkcksn0b0cuttpkaxknxc5lz07fu" alt="Texture Copy pipeline with Substance-style UV padding and resolution capping" width="1920" height="1080">
+                <span class="zoom-badge" aria-hidden="true">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span>Expand</span>
+                </span>
+              </button>
+              <div class="plate-bar">
+                <h3 class="plate-title">
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span>Texture Copy &amp; UV Dilation</span>
+                </h3>
+                <div class="plate-chips">
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/></svg>Substance-Style UV Fill</span>
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>Max Size Cap (4K / 2K / 1K)</span>
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Skip / Replace</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Plate 5: Full-width Flatten Principled PBR -->
+          <div class="bezel-outer">
+            <article class="bezel-inner">
+              <button type="button" class="cover-trigger" data-lb-index="4" aria-label="Expand Flatten Principled PBR cover">
+                <img src="https://public-files.gumroad.com/w7oz2pbzn8bu8gx8u19aaqsgttt5" alt="Flatten Principled BSDF image chains into PNG, JPEG, or OpenEXR maps" width="1920" height="1080">
+                <span class="zoom-badge" aria-hidden="true">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span>Expand</span>
+                </span>
+              </button>
+              <div class="plate-bar">
+                <h3 class="plate-title">
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 8h7"/><path d="M12 16h7"/></svg>
+                  <span>Flatten Principled PBR</span>
+                </h3>
+                <div class="plate-chips">
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Fast Math Mode</span>
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/></svg>Auto Cycles Bake</span>
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>PNG · JPG · OpenEXR</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAVED INSIDE .BLEND FILE -->
+      <section id="saved" class="sec wrap" aria-label="Settings saved in your blend file">
+        <div class="bezel-outer">
+          <div class="persist-card">
+            <div class="persist-head">
+              <h2 class="sec-title">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <span>Saved right inside your .blend file</span>
+              </h2>
+            </div>
+            <p class="persist-desc">Set your export folders, formats, collection overrides, and texture rules once — RExport stores every path and setting directly in your .blend file. Reopen any project weeks later and re-export updated assets in one click without remembering where anything goes.</p>
+            <div class="persist-chips">
+              <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Export &amp; Texture Paths</span>
+              <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Formats &amp; Presets</span>
+              <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>Collection Overrides</span>
+              <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>Reopen &amp; Re-Export in 1 Click</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-STEP ICON INSTALL STRIP -->
+      <section id="install" class="sec wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Install in 30 Seconds</span>
+          </h2>
+          <p class="sec-note">Zero external dependencies · Pure Blender 5.2+ extension</p>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-card">
+            <div class="install-top">
+              <span class="install-ico" aria-hidden="true">
+                <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <span class="install-badge">Step 1</span>
+            </div>
+            <h3 class="install-title">Download ZIP</h3>
+            <p class="install-desc">Grab rexport-1.0.0.zip from Gumroad for free or pay what you want.</p>
+          </div>
+
+          <div class="install-card">
+            <div class="install-top">
+              <span class="install-ico" aria-hidden="true">
+                <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </span>
+              <span class="install-badge">Step 2</span>
+            </div>
+            <h3 class="install-title">Install from Disk</h3>
+            <p class="install-desc">Open Edit -&gt; Preferences -&gt; Get Extensions and install the downloaded ZIP.</p>
+          </div>
+
+          <div class="install-card">
+            <div class="install-top">
+              <span class="install-ico" aria-hidden="true">
+                <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+              </span>
+              <span class="install-badge">Step 3</span>
+            </div>
+            <h3 class="install-title">Open Export Tab</h3>
+            <p class="install-desc">Press N in the 3D Viewport and switch to Export, or use the top bar button.</p>
+          </div>
+
+          <div class="install-card">
+            <div class="install-top">
+              <span class="install-ico" aria-hidden="true">
+                <svg class="ico ico-lg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </span>
+              <span class="install-badge">Step 4</span>
+            </div>
+            <h3 class="install-title">Run Batch Export</h3>
+            <p class="install-desc">Verify resolved filenames in Export Preview and click Batch Export.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPACT 3-ROW FAQ -->
+      <section class="sec wrap" aria-label="Frequently asked questions">
+        <div class="sec-head">
+          <h2 class="sec-title">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Quick Answers</span>
+          </h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q-left">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                <span>Which Blender versions are supported?</span>
+              </span>
+              <svg class="ico ico-sm faq-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p class="faq-ans">RExport targets Blender 5.2+ and ships as a standalone Blender extension package with no third-party dependencies.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q-left">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="20" y1="21" x2="20" y2="16"/></svg>
+                <span>How do collection overrides interact with global settings?</span>
+              </span>
+              <svg class="ico ico-sm faq-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p class="faq-ans">Global settings drive every target by default. Add an override on any collection to swap output folder, format, preset, or Single Mesh merge, and clear it anytime with X.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q-left">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+                <span>What does Flatten Principled PBR handle?</span>
+              </span>
+              <svg class="ico ico-sm faq-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p class="faq-ans">It resolves Principled BSDF image chains (Multiply, Math, MixRGB, ColorRamp, Bump, Invert) into PNG, JPEG, or OpenEXR maps via fast Math Mode with automatic Cycles baking when needed.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- FEATURE REQUESTS -->
+      <section id="requests" class="sec wrap" aria-label="Feature requests">
+        <div class="bezel-outer">
+          <div class="req-card">
+            <div class="req-copy">
+              <h2 class="sec-title">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="10" y1="10" x2="14" y2="10"/></svg>
+                <span>Request a Feature</span>
+              </h2>
+              <p class="req-desc">Missing an exporter option, engine preset, or texture workflow? Open a feature request or bug report on GitHub — RExport is open source and shaped by real Blender pipelines.</p>
+            </div>
+            <div class="req-actions">
+              <a class="btn-primary btn-primary-lg" href="https://github.com/MatrixRex/RExport/issues/new" target="_blank" rel="noopener noreferrer">
+                <span>Request on GitHub</span>
+                <span class="cta-dot" aria-hidden="true">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </span>
+              </a>
+              <a class="btn-secondary" href="https://github.com/MatrixRex/RExport/issues" target="_blank" rel="noopener noreferrer">Browse Issues</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLOSING DOWNLOAD DOCK -->
+      <section class="close-dock wrap" aria-label="Download RExport">
+        <div class="bezel-outer">
+          <div class="close-card">
+            <div class="close-id">
+              <img class="close-thumb" src="https://public-files.gumroad.com/r1h1dmkixgqimzlac0r267w8wyxc" alt="RExport add-on thumbnail" width="60" height="60">
+              <div>
+                <strong class="close-title" data-gumroad-field="name">RExport</strong>
+                <div class="close-meta">
+                  <span>Blender 5.2+ · 76.1 KB · GPL-3.0</span>
+                  <a href="https://github.com/MatrixRex/RExport" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="close-actions">
+              <label class="price-field">
+                <span class="price-prefix">$</span>
+                <input id="gr-price-bottom" class="price-input" type="number" min="0" step="1" value="0" aria-label="Choose price in USD">
+              </label>
+              <button type="button" id="gr-buy-bottom" class="btn-primary btn-primary-lg">
+                <span>Get RExport</span>
+                <span class="cta-dot" aria-hidden="true">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <span>RExport v1.0.0 · Open Source Blender Extension</span>
+      <div class="footer-links">
+        <a href="https://matrixalter05.gumroad.com">matrixalter05.gumroad.com</a>
+        <a href="https://github.com/MatrixRex/RExport" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/MatrixRex/RExport/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lb" role="dialog" aria-modal="true" aria-labelledby="lb-cap" data-open="false">
+    <div class="lb-frame">
+      <div class="lb-bar">
+        <span id="lb-cap" class="lb-cap">RExport Showcase (1 / 6)</span>
+        <div class="lb-ctrls">
+          <button type="button" id="lb-prev" class="lb-btn" aria-label="Previous cover">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" id="lb-next" class="lb-btn" aria-label="Next cover">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" id="lb-close" class="lb-btn" aria-label="Close lightbox">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <img id="lb-img" class="lb-img" src="https://public-files.gumroad.com/ucqeknme0kvugb0jnncsmbjcy0b3" alt="RExport showcase full preview" width="1920" height="1080">
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" data-show="false"></div>
+
+  <script>
+    (function () {
+      var COVERS = [
+        {
+          src: "https://public-files.gumroad.com/ucqeknme0kvugb0jnncsmbjcy0b3",
+          title: "RExport — Featured Blender Viewport",
+          alt: "RExport featured showcase inside Blender 3D Viewport"
+        },
+        {
+          src: "https://public-files.gumroad.com/p3qbar831xv1dzi0qrqch6oqc53y",
+          title: "Batch Export & Live Preview",
+          alt: "RExport overview panel with global configuration and live export preview"
+        },
+        {
+          src: "https://public-files.gumroad.com/jpbcj5o5rhcjg1bcx4734tieu6sf",
+          title: "Per-Collection Overrides",
+          alt: "Per-collection export path, format, and preset overrides"
+        },
+        {
+          src: "https://public-files.gumroad.com/bkcksn0b0cuttpkaxknxc5lz07fu",
+          title: "Texture Copy & UV Dilation",
+          alt: "Texture Copy pipeline with Substance-style UV padding and resolution capping"
+        },
+        {
+          src: "https://public-files.gumroad.com/w7oz2pbzn8bu8gx8u19aaqsgttt5",
+          title: "Flatten Principled PBR",
+          alt: "Flatten Principled BSDF image chains into PNG, JPEG, or OpenEXR maps"
+        },
+        {
+          src: "https://public-files.gumroad.com/jffs6xryrne19tqo6qwv421w9t09",
+          title: "Top Bar Quick Export",
+          alt: "Top bar quick export button and dialog in Blender 3D Viewport"
+        }
+      ];
+
+      /* Theme toggle (sandbox-safe) */
+      var root = document.documentElement;
+      var themeBtn = document.getElementById("theme-toggle");
+      var themeLabel = document.getElementById("theme-label");
+
+      function getSystemTheme() {
+        try {
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        } catch (e) {
+          return "dark";
+        }
+      }
+
+      function applyTheme(theme, persist) {
+        root.setAttribute("data-theme", theme);
+        themeLabel.textContent = theme === "light" ? "Dark" : "Light";
+        if (persist) {
+          try {
+            localStorage.setItem("rexport-theme", theme);
+          } catch (e) {}
+        }
+      }
+
+      var savedTheme = "";
+      try {
+        savedTheme = localStorage.getItem("rexport-theme") || "";
+      } catch (e) {}
+      applyTheme(savedTheme || getSystemTheme(), false);
+
+      themeBtn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        applyTheme(next, true);
+      });
+
+      /* Synced PWYW Checkout + Toast */
+      var toast = document.getElementById("toast");
+      var toastTimer = 0;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.setAttribute("data-show", "true");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.setAttribute("data-show", "false");
+        }, 2600);
+      }
+
+      var heroInput = document.getElementById("gr-price-hero");
+      var bottomInput = document.getElementById("gr-price-bottom");
+      var chipBtns = document.querySelectorAll(".chip-btn");
+
+      function syncPrice(val) {
+        var clean = String(Math.max(0, Math.floor(Number(val) || 0)));
+        heroInput.value = clean;
+        bottomInput.value = clean;
+        chipBtns.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-price") === clean ? "true" : "false");
+        });
+      }
+
+      chipBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          syncPrice(btn.getAttribute("data-price"));
+        });
+      });
+
+      heroInput.addEventListener("input", function () {
+        syncPrice(heroInput.value);
+      });
+      bottomInput.addEventListener("input", function () {
+        syncPrice(bottomInput.value);
+      });
+
+      function startCheckout(sourceInput) {
+        var raw = sourceInput.value.trim();
+        var num = Number(raw);
+        var price = !isNaN(num) && num >= 0 ? String(Math.floor(num)) : "0";
+        var params = { price: price };
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "gumroad:checkout", params: params }, "*");
+          showToast("Opening Gumroad checkout for $" + price + "...");
+        } else {
+          window.location.href = "https://matrixalter05.gumroad.com/l/rexport?wanted=true";
+        }
+      }
+
+      document.getElementById("gr-buy-hero").addEventListener("click", function () {
+        startCheckout(heroInput);
+      });
+      document.getElementById("gr-buy-bottom").addEventListener("click", function () {
+        startCheckout(bottomInput);
+      });
+
+      /* Accessible Lightbox */
+      var lb = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lb-img");
+      var lbCap = document.getElementById("lb-cap");
+      var lbPrev = document.getElementById("lb-prev");
+      var lbNext = document.getElementById("lb-next");
+      var lbClose = document.getElementById("lb-close");
+      var currentIdx = 0;
+      var lastTrigger = null;
+
+      function showSlide(index) {
+        currentIdx = (index + COVERS.length) % COVERS.length;
+        var item = COVERS[currentIdx];
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCap.textContent = item.title + " (" + (currentIdx + 1) + " / " + COVERS.length + ")";
+      }
+
+      function openLightbox(index, triggerEl) {
+        lastTrigger = triggerEl || document.activeElement;
+        showSlide(index);
+        lb.setAttribute("data-open", "true");
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lb.setAttribute("data-open", "false");
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-lb-index]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openLightbox(Number(btn.getAttribute("data-lb-index")) || 0, btn);
+        });
+      });
+
+      lbPrev.addEventListener("click", function () {
+        showSlide(currentIdx - 1);
+      });
+      lbNext.addEventListener("click", function () {
+        showSlide(currentIdx + 1);
+      });
+      lbClose.addEventListener("click", closeLightbox);
+
+      lb.addEventListener("click", function (ev) {
+        if (ev.target === lb) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (lb.getAttribute("data-open") !== "true") {
+          return;
+        }
+        if (ev.key === "Escape") {
+          closeLightbox();
+        } else if (ev.key === "ArrowLeft") {
+          showSlide(currentIdx - 1);
+        } else if (ev.key === "ArrowRight") {
+          showSlide(currentIdx + 1);
+        } else if (ev.key === "Tab") {
+          var focusables = [lbPrev, lbNext, lbClose];
+          var idx = focusables.indexOf(document.activeElement);
+          if (ev.shiftKey) {
+            if (idx <= 0) {
+              ev.preventDefault();
+              lbClose.focus();
+            }
+          } else if (idx === focusables.length - 1 || idx === -1) {
+            ev.preventDefault();
+            lbPrev.focus();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
