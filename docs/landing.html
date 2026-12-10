@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RExport — Batch Mesh &amp; Texture Exporter for Blender 5.2+</title>
+  <title>RExport | Batch Export for Blender 5.2+</title>
+  <meta name="description" content="Batch-export FBX, GLB, and OBJ meshes from Blender. Save export settings in your .blend, set rules per collection, and prep textures with RExport.">
   <style>
     :root {
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "SF Pro Text", Roboto, Helvetica, Arial, sans-serif;
@@ -428,6 +429,7 @@
       line-height: 1.04;
       letter-spacing: -0.035em;
       color: var(--ink);
+      text-wrap: balance;
     }
 
     .hero-sub {
@@ -534,6 +536,9 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
+    }
+    .trust-item:has([data-gumroad-field="rating"]:empty) {
+      display: none;
     }
     .trust-item .ico {
       color: var(--accent-ink);
@@ -752,6 +757,12 @@
       color: var(--accent-ink);
       width: 19px;
       height: 19px;
+    }
+
+    .plate-desc {
+      flex: 0 0 100%;
+      margin: 0;
+      color: var(--ink-2);
     }
 
     .plate-chips {
@@ -1193,7 +1204,7 @@
         <div class="nav-links">
           <a class="nav-link" href="#showcase">
             <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg>
-            <span>Showcase</span>
+            <span>Features</span>
           </a>
           <a class="nav-link" href="#install">
             <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1201,7 +1212,7 @@
           </a>
           <a class="nav-link" href="#requests">
             <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="10" y1="10" x2="14" y2="10"/></svg>
-            <span>Requests</span>
+            <span>Support</span>
           </a>
         </div>
 
@@ -1224,12 +1235,12 @@
       <!-- HERO -->
       <section id="top" class="hero wrap">
         <header class="hero-head">
-          <h1 class="hero-title">Batch export Blender scenes in one click.</h1>
-          <p class="hero-sub">FBX, glTF &amp; OBJ · Export paths &amp; settings saved inside your .blend file · Per-collection overrides · UV dilation</p>
+          <h1 class="hero-title">Export your Blender assets without the hassle.</h1>
+          <p class="hero-sub">Write FBX, GLB, or OBJ files by object, parent, or collection. RExport saves your export setup in the .blend so it’s ready for the next revision.</p>
 
           <div class="pwyw-dock" role="group" aria-label="Pay what you want checkout">
             <div class="chip-row">
-              <button type="button" class="chip-btn" data-price="0" aria-pressed="true">$0 Free</button>
+              <button type="button" class="chip-btn" data-price="0" aria-pressed="true">Free</button>
               <button type="button" class="chip-btn" data-price="5" aria-pressed="false">$5</button>
               <button type="button" class="chip-btn" data-price="10" aria-pressed="false">$10</button>
               <button type="button" class="chip-btn" data-price="25" aria-pressed="false">$25</button>
@@ -1254,15 +1265,15 @@
             </span>
             <span class="trust-item">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>76.1 KB ZIP</span>
+              <span>Free or pay what you want</span>
             </span>
             <span class="trust-item">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              <span>GPL-3.0</span>
+              <span>Open source</span>
             </span>
             <span class="trust-item">
               <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span><span data-gumroad-field="rating">Be the first to review</span> (<span data-gumroad-field="review-count">PWYW</span>)</span>
+              <span><span data-gumroad-field="rating"></span> (<span data-gumroad-field="review-count"></span>)</span>
             </span>
           </div>
 
@@ -1280,11 +1291,11 @@
         <!-- Giant Cinema Cover Frame -->
         <div class="bezel-outer">
           <div class="bezel-inner">
-            <button type="button" class="cover-trigger" data-lb-index="0" aria-label="Expand hero RExport showcase cover">
-              <img src="https://public-files.gumroad.com/ucqeknme0kvugb0jnncsmbjcy0b3" alt="RExport featured showcase inside Blender 3D Viewport" width="1920" height="1080">
+            <button type="button" class="cover-trigger" data-lb-index="0" aria-label="Enlarge the RExport overview">
+              <img src="https://public-files.gumroad.com/ucqeknme0kvugb0jnncsmbjcy0b3" alt="RExport batch export controls in Blender’s 3D Viewport" width="1920" height="1080">
               <span class="zoom-badge" aria-hidden="true">
                 <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-                <span>Zoom 1920×1080</span>
+                <span>Enlarge</span>
               </span>
             </button>
           </div>
@@ -1298,7 +1309,7 @@
             </div>
             <div class="cap-text">
               <span class="cap-title">Batch Export</span>
-              <span class="cap-sub">FBX · glTF · OBJ</span>
+              <span class="cap-sub">FBX · glTF (.glb) · OBJ</span>
             </div>
           </div>
           <div class="cap-pill">
@@ -1307,7 +1318,7 @@
             </div>
             <div class="cap-text">
               <span class="cap-title">Collection Overrides</span>
-              <span class="cap-sub">Per-target rules</span>
+              <span class="cap-sub">Folders and formats per collection</span>
             </div>
           </div>
           <div class="cap-pill">
@@ -1315,8 +1326,8 @@
               <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
             </div>
             <div class="cap-text">
-              <span class="cap-title">UV Dilation</span>
-              <span class="cap-sub">Substance-style fill</span>
+              <span class="cap-title">Texture Copy</span>
+              <span class="cap-sub">Copy and pad texture files</span>
             </div>
           </div>
           <div class="cap-pill">
@@ -1325,7 +1336,7 @@
             </div>
             <div class="cap-text">
               <span class="cap-title">Flatten PBR</span>
-              <span class="cap-sub">Math + Cycles bake</span>
+              <span class="cap-sub">Turn shader nodes into maps</span>
             </div>
           </div>
         </div>
@@ -1336,17 +1347,16 @@
         <div class="sec-head">
           <h2 class="sec-title">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-            <span>Inside Blender</span>
+            <span>RExport in Blender</span>
           </h2>
-          <p class="sec-note">Click any cover plate to inspect at full 1920×1080</p>
         </div>
 
         <div class="showcase-stack">
           <!-- Plate 1: Full-width Overview -->
           <div class="bezel-outer">
             <article class="bezel-inner">
-              <button type="button" class="cover-trigger" data-lb-index="1" aria-label="Expand Batch Export and Live Preview cover">
-                <img src="https://public-files.gumroad.com/p3qbar831xv1dzi0qrqch6oqc53y" alt="RExport overview panel with global configuration and live export preview" width="1920" height="1080">
+              <button type="button" class="cover-trigger" data-lb-index="1" aria-label="Enlarge the batch export screenshot">
+                <img src="https://public-files.gumroad.com/p3qbar831xv1dzi0qrqch6oqc53y" alt="RExport panel showing export settings and output filenames" width="1920" height="1080">
                 <span class="zoom-badge" aria-hidden="true">
                   <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                   <span>Expand</span>
@@ -1355,8 +1365,9 @@
               <div class="plate-bar">
                 <h3 class="plate-title">
                   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg>
-                  <span>Batch Export &amp; Live Preview</span>
+                  <span>See the files before you export</span>
                 </h3>
+                <p class="plate-desc">Group meshes by object, parent, or collection. Export Preview shows which files RExport will write and which settings each group uses.</p>
                 <div class="plate-chips">
                   <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Collections · Parents · Objects</span>
                   <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v8l-4 4"/><path d="M12 15l4 4"/><path d="M7 11h10"/></svg>Shared Armature</span>
@@ -1370,7 +1381,7 @@
           <div class="showcase-pair">
             <div class="bezel-outer">
               <article class="bezel-inner">
-                <button type="button" class="cover-trigger" data-lb-index="2" aria-label="Expand Collection Overrides cover">
+                <button type="button" class="cover-trigger" data-lb-index="2" aria-label="Enlarge the collection overrides screenshot">
                   <img src="https://public-files.gumroad.com/jpbcj5o5rhcjg1bcx4734tieu6sf" alt="Per-collection export path, format, and preset overrides" width="1920" height="1080">
                   <span class="zoom-badge" aria-hidden="true">
                     <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
@@ -1380,11 +1391,12 @@
                 <div class="plate-bar">
                   <h3 class="plate-title">
                     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
-                    <span>Collection Overrides</span>
+                    <span>Set export rules by collection</span>
                   </h3>
+                  <p class="plate-desc">Send props out as FBX and scenery as GLB, each to its own folder in the same batch.</p>
                   <div class="plate-chips">
                     <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Path &amp; Format</span>
-                    <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Per-Target Preset</span>
+                    <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Export presets</span>
                   </div>
                 </div>
               </article>
@@ -1392,8 +1404,8 @@
 
             <div class="bezel-outer">
               <article class="bezel-inner">
-                <button type="button" class="cover-trigger" data-lb-index="5" aria-label="Expand Top Bar Quick Export cover">
-                  <img src="https://public-files.gumroad.com/jffs6xryrne19tqo6qwv421w9t09" alt="Top bar quick export button and dialog in Blender 3D Viewport" width="1920" height="1080">
+                <button type="button" class="cover-trigger" data-lb-index="5" aria-label="Enlarge the top bar export screenshot">
+                  <img src="https://public-files.gumroad.com/jffs6xryrne19tqo6qwv421w9t09" alt="RExport button and quick settings in Blender’s top bar" width="1920" height="1080">
                   <span class="zoom-badge" aria-hidden="true">
                     <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                     <span>Expand</span>
@@ -1402,12 +1414,9 @@
                 <div class="plate-bar">
                   <h3 class="plate-title">
                     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                    <span>Top Bar Quick Export</span>
+                    <span>Export from the top bar</span>
                   </h3>
-                  <div class="plate-chips">
-                    <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="8" x2="21" y2="8"/></svg>Viewport Header</span>
-                    <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>One-Click Trigger</span>
-                  </div>
+                  <p class="plate-desc">Open RExport’s quick settings in Blender’s top bar and run the batch from there.</p>
                 </div>
               </article>
             </div>
@@ -1416,8 +1425,8 @@
           <!-- Plate 4: Full-width Texture Copy & UV Dilation -->
           <div class="bezel-outer">
             <article class="bezel-inner">
-              <button type="button" class="cover-trigger" data-lb-index="3" aria-label="Expand Texture Copy and UV Dilation cover">
-                <img src="https://public-files.gumroad.com/bkcksn0b0cuttpkaxknxc5lz07fu" alt="Texture Copy pipeline with Substance-style UV padding and resolution capping" width="1920" height="1080">
+              <button type="button" class="cover-trigger" data-lb-index="3" aria-label="Enlarge the texture copy screenshot">
+                <img src="https://public-files.gumroad.com/bkcksn0b0cuttpkaxknxc5lz07fu" alt="Texture Copy settings for UV padding and maximum image size" width="1920" height="1080">
                 <span class="zoom-badge" aria-hidden="true">
                   <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                   <span>Expand</span>
@@ -1426,12 +1435,13 @@
               <div class="plate-bar">
                 <h3 class="plate-title">
                   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                  <span>Texture Copy &amp; UV Dilation</span>
+                  <span>Gather textures in one folder</span>
                 </h3>
+                <p class="plate-desc">Copy the images your meshes use, including packed images and UDIM tiles. Add UV padding to reduce edge bleed in mipmaps. Limit the resolution of the copies while keeping the originals intact.</p>
                 <div class="plate-chips">
-                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/></svg>Substance-Style UV Fill</span>
-                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>Max Size Cap (4K / 2K / 1K)</span>
-                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Skip / Replace</span>
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/></svg>UV padding</span>
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>Size limit</span>
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Replace, skip, or version</span>
                 </div>
               </div>
             </article>
@@ -1440,8 +1450,8 @@
           <!-- Plate 5: Full-width Flatten Principled PBR -->
           <div class="bezel-outer">
             <article class="bezel-inner">
-              <button type="button" class="cover-trigger" data-lb-index="4" aria-label="Expand Flatten Principled PBR cover">
-                <img src="https://public-files.gumroad.com/w7oz2pbzn8bu8gx8u19aaqsgttt5" alt="Flatten Principled BSDF image chains into PNG, JPEG, or OpenEXR maps" width="1920" height="1080">
+              <button type="button" class="cover-trigger" data-lb-index="4" aria-label="Enlarge the Flatten Principled screenshot">
+                <img src="https://public-files.gumroad.com/w7oz2pbzn8bu8gx8u19aaqsgttt5" alt="Flatten Principled controls for exporting material maps" width="1920" height="1080">
                 <span class="zoom-badge" aria-hidden="true">
                   <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                   <span>Expand</span>
@@ -1450,11 +1460,12 @@
               <div class="plate-bar">
                 <h3 class="plate-title">
                   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 8h7"/><path d="M12 16h7"/></svg>
-                  <span>Flatten Principled PBR</span>
+                  <span>Export maps from your Principled materials</span>
                 </h3>
+                <p class="plate-desc">Turn node setups into maps such as Base Color and Roughness. RExport evaluates supported nodes directly and bakes more complex channels with Cycles.</p>
                 <div class="plate-chips">
                   <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Fast Math Mode</span>
-                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/></svg>Auto Cycles Bake</span>
+                  <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/></svg>Cycles bake when needed</span>
                   <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>PNG · JPG · OpenEXR</span>
                 </div>
               </div>
@@ -1470,15 +1481,14 @@
             <div class="persist-head">
               <h2 class="sec-title">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                <span>Saved right inside your .blend file</span>
+                <span>Reopen a project and pick up where you left off</span>
               </h2>
             </div>
-            <p class="persist-desc">Set your export folders, formats, collection overrides, and texture rules once — RExport stores every path and setting directly in your .blend file. Reopen any project weeks later and re-export updated assets in one click without remembering where anything goes.</p>
+            <p class="persist-desc">Your export folders, formats, and texture settings are saved with the project. Reopen the .blend, make your edits, and run Batch Export again.</p>
             <div class="persist-chips">
               <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Export &amp; Texture Paths</span>
               <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Formats &amp; Presets</span>
               <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>Collection Overrides</span>
-              <span class="tag-chip"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>Reopen &amp; Re-Export in 1 Click</span>
             </div>
           </div>
         </div>
@@ -1489,9 +1499,9 @@
         <div class="sec-head">
           <h2 class="sec-title">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Install in 30 Seconds</span>
+            <span>Install RExport</span>
           </h2>
-          <p class="sec-note">Zero external dependencies · Pure Blender 5.2+ extension</p>
+          <p class="sec-note">Requires Blender 5.2 or newer.</p>
         </div>
 
         <div class="install-grid">
@@ -1502,8 +1512,8 @@
               </span>
               <span class="install-badge">Step 1</span>
             </div>
-            <h3 class="install-title">Download ZIP</h3>
-            <p class="install-desc">Grab rexport-1.0.0.zip from Gumroad for free or pay what you want.</p>
+            <h3 class="install-title">Download the ZIP</h3>
+            <p class="install-desc">Get the extension ZIP from Gumroad. Choose $0 or enter what you’d like to pay.</p>
           </div>
 
           <div class="install-card">
@@ -1513,8 +1523,8 @@
               </span>
               <span class="install-badge">Step 2</span>
             </div>
-            <h3 class="install-title">Install from Disk</h3>
-            <p class="install-desc">Open Edit -&gt; Preferences -&gt; Get Extensions and install the downloaded ZIP.</p>
+            <h3 class="install-title">Install the extension</h3>
+            <p class="install-desc">Drag the downloaded ZIP into the Blender window and confirm the installation.</p>
           </div>
 
           <div class="install-card">
@@ -1524,8 +1534,8 @@
               </span>
               <span class="install-badge">Step 3</span>
             </div>
-            <h3 class="install-title">Open Export Tab</h3>
-            <p class="install-desc">Press N in the 3D Viewport and switch to Export, or use the top bar button.</p>
+            <h3 class="install-title">Open the RExport tab</h3>
+            <p class="install-desc">Press N in the 3D Viewport and open the RExport tab. You can also open RExport from Blender’s top bar.</p>
           </div>
 
           <div class="install-card">
@@ -1535,8 +1545,8 @@
               </span>
               <span class="install-badge">Step 4</span>
             </div>
-            <h3 class="install-title">Run Batch Export</h3>
-            <p class="install-desc">Verify resolved filenames in Export Preview and click Batch Export.</p>
+            <h3 class="install-title">Run your first batch</h3>
+            <p class="install-desc">Choose what to export and where it should go. Check the filenames in Export Preview, then click Batch Export.</p>
           </div>
         </div>
       </section>
@@ -1546,7 +1556,7 @@
         <div class="sec-head">
           <h2 class="sec-title">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span>Quick Answers</span>
+            <span>Questions about RExport</span>
           </h2>
         </div>
 
@@ -1559,29 +1569,29 @@
               </span>
               <svg class="ico ico-sm faq-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
-            <p class="faq-ans">RExport targets Blender 5.2+ and ships as a standalone Blender extension package with no third-party dependencies.</p>
+            <p class="faq-ans">RExport requires Blender 5.2 or newer. The extension ZIP contains everything you need to install it.</p>
           </details>
 
           <details class="faq-item">
             <summary>
               <span class="faq-q-left">
                 <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="20" y1="21" x2="20" y2="16"/></svg>
-                <span>How do collection overrides interact with global settings?</span>
+                <span>Can collections export to different folders or formats?</span>
               </span>
               <svg class="ico ico-sm faq-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
-            <p class="faq-ans">Global settings drive every target by default. Add an override on any collection to swap output folder, format, preset, or Single Mesh merge, and clear it anytime with X.</p>
+            <p class="faq-ans">Yes. Set a folder or format under Collection Properties → RExport Settings. Child collections inherit overrides from their parents. The scene settings apply when there’s no override.</p>
           </details>
 
           <details class="faq-item">
             <summary>
               <span class="faq-q-left">
                 <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
-                <span>What does Flatten Principled PBR handle?</span>
+                <span>Does flattening change my shader nodes?</span>
               </span>
               <svg class="ico ico-sm faq-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
-            <p class="faq-ans">It resolves Principled BSDF image chains (Multiply, Math, MixRGB, ColorRamp, Bump, Invert) into PNG, JPEG, or OpenEXR maps via fast Math Mode with automatic Cycles baking when needed.</p>
+            <p class="faq-ans">Your shader nodes stay editable in Blender. RExport writes separate maps for inputs such as Base Color, Roughness, and Normal. It uses Cycles baking for channels that need it.</p>
           </details>
         </div>
       </section>
@@ -1593,18 +1603,18 @@
             <div class="req-copy">
               <h2 class="sec-title">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="10" y1="10" x2="14" y2="10"/></svg>
-                <span>Request a Feature</span>
+                <span>Report a bug or request a feature</span>
               </h2>
-              <p class="req-desc">Missing an exporter option, engine preset, or texture workflow? Open a feature request or bug report on GitHub — RExport is open source and shaped by real Blender pipelines.</p>
+              <p class="req-desc">If an export goes wrong, tell us what you expected and what came out. For a feature request, describe what you’re trying to export.</p>
             </div>
             <div class="req-actions">
               <a class="btn-primary btn-primary-lg" href="https://github.com/MatrixRex/RExport/issues/new" target="_blank" rel="noopener noreferrer">
-                <span>Request on GitHub</span>
+                <span>Open a GitHub issue</span>
                 <span class="cta-dot" aria-hidden="true">
                   <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </span>
               </a>
-              <a class="btn-secondary" href="https://github.com/MatrixRex/RExport/issues" target="_blank" rel="noopener noreferrer">Browse Issues</a>
+              <a class="btn-secondary" href="https://github.com/MatrixRex/RExport/issues" target="_blank" rel="noopener noreferrer">Browse issues</a>
             </div>
           </div>
         </div>
@@ -1619,8 +1629,8 @@
               <div>
                 <strong class="close-title" data-gumroad-field="name">RExport</strong>
                 <div class="close-meta">
-                  <span>Blender 5.2+ · 76.1 KB · GPL-3.0</span>
-                  <a href="https://github.com/MatrixRex/RExport" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                  <span>Blender 5.2+ · Free or pay what you want</span>
+                  <a href="https://github.com/MatrixRex/RExport" target="_blank" rel="noopener noreferrer">Source code</a>
                 </div>
               </div>
             </div>
@@ -1643,9 +1653,9 @@
     </main>
 
     <footer class="footer wrap">
-      <span>RExport v1.0.0 · Open Source Blender Extension</span>
+      <span>RExport · GPL-3.0-or-later</span>
       <div class="footer-links">
-        <a href="https://matrixalter05.gumroad.com">matrixalter05.gumroad.com</a>
+        <a href="https://matrixalter05.gumroad.com">Gumroad store</a>
         <a href="https://github.com/MatrixRex/RExport" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/MatrixRex/RExport/releases" target="_blank" rel="noopener noreferrer">Releases</a>
       </div>
@@ -1656,20 +1666,20 @@
   <div id="lightbox" class="lb" role="dialog" aria-modal="true" aria-labelledby="lb-cap" data-open="false">
     <div class="lb-frame">
       <div class="lb-bar">
-        <span id="lb-cap" class="lb-cap">RExport Showcase (1 / 6)</span>
+        <span id="lb-cap" class="lb-cap">RExport overview (1 / 6)</span>
         <div class="lb-ctrls">
-          <button type="button" id="lb-prev" class="lb-btn" aria-label="Previous cover">
+          <button type="button" id="lb-prev" class="lb-btn" aria-label="Previous screenshot">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <button type="button" id="lb-next" class="lb-btn" aria-label="Next cover">
+          <button type="button" id="lb-next" class="lb-btn" aria-label="Next screenshot">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
-          <button type="button" id="lb-close" class="lb-btn" aria-label="Close lightbox">
+          <button type="button" id="lb-close" class="lb-btn" aria-label="Close screenshot viewer">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
       </div>
-      <img id="lb-img" class="lb-img" src="https://public-files.gumroad.com/ucqeknme0kvugb0jnncsmbjcy0b3" alt="RExport showcase full preview" width="1920" height="1080">
+      <img id="lb-img" class="lb-img" src="https://public-files.gumroad.com/ucqeknme0kvugb0jnncsmbjcy0b3" alt="RExport screenshot" width="1920" height="1080">
     </div>
   </div>
 
@@ -1680,33 +1690,33 @@
       var COVERS = [
         {
           src: "https://public-files.gumroad.com/ucqeknme0kvugb0jnncsmbjcy0b3",
-          title: "RExport — Featured Blender Viewport",
-          alt: "RExport featured showcase inside Blender 3D Viewport"
+          title: "RExport overview",
+          alt: "RExport batch export controls in Blender’s 3D Viewport"
         },
         {
           src: "https://public-files.gumroad.com/p3qbar831xv1dzi0qrqch6oqc53y",
-          title: "Batch Export & Live Preview",
-          alt: "RExport overview panel with global configuration and live export preview"
+          title: "Batch export preview",
+          alt: "RExport panel showing export settings and output filenames"
         },
         {
           src: "https://public-files.gumroad.com/jpbcj5o5rhcjg1bcx4734tieu6sf",
-          title: "Per-Collection Overrides",
+          title: "Collection overrides",
           alt: "Per-collection export path, format, and preset overrides"
         },
         {
           src: "https://public-files.gumroad.com/bkcksn0b0cuttpkaxknxc5lz07fu",
-          title: "Texture Copy & UV Dilation",
-          alt: "Texture Copy pipeline with Substance-style UV padding and resolution capping"
+          title: "Texture copy and UV padding",
+          alt: "Texture Copy settings for UV padding and maximum image size"
         },
         {
           src: "https://public-files.gumroad.com/w7oz2pbzn8bu8gx8u19aaqsgttt5",
-          title: "Flatten Principled PBR",
-          alt: "Flatten Principled BSDF image chains into PNG, JPEG, or OpenEXR maps"
+          title: "Flatten Principled",
+          alt: "Flatten Principled controls for exporting material maps"
         },
         {
           src: "https://public-files.gumroad.com/jffs6xryrne19tqo6qwv421w9t09",
-          title: "Top Bar Quick Export",
-          alt: "Top bar quick export button and dialog in Blender 3D Viewport"
+          title: "Top bar export",
+          alt: "RExport button and quick settings in Blender’s top bar"
         }
       ];
 
