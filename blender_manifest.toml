@@ -1,14 +1,14 @@
 schema_version = "1.0.0"
 
 id = "rexport"
-version = "1.0.0"
+version = "1.0.1"
 name = "RExport"
 tagline = "Batch mesh exporter with collection overrides and texture tools"
 maintainer = "MatrixRex"
 type = "add-on"
 website = "https://github.com/MatrixRex/RExport"
 
-tags = ["Import-Export", "User Interface"]
+tags = ["Import-Export"]
 
 blender_version_min = "5.2.0"
 
