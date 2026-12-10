@@ -2,7 +2,7 @@
 
 RExport is a standalone Blender add-on (Python, `bpy`, Blender 5.2+) split out of RexTools3: a batch mesh exporter with collection overrides, texture copying, GPU/CPU UV dilation, and Principled material flattening.
 
-- **Entry**: `__init__.py` → `auto_load.init()` discovers modules from `core/`, `operators/`, `panels/`, `ui/`. Never call `bpy.utils.register_class` directly at module import time.
+- **Entry**: `__init__.py` imports each module and calls its `register()` in the order listed in `modules` (no auto-discovery; the Extensions Platform review rejects `auto_load`). Add new classes to their module's `classes` tuple, and new modules to `modules`. Never call `bpy.utils.register_class` at module import time.
 - **Prefixes**: operators `rexport.*` (`REXPORT_OT_*`), panels `REXPORT_PT_*`.
 - **Saved RNA Properties (preserve exact names for `.blend` compatibility)**:
   - `Scene.rex_export_settings` (`RexExportSettings`)

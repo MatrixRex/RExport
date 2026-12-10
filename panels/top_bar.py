@@ -164,9 +164,11 @@ def draw_topbar_export(self, context):
     row.popover(panel="REXPORT_PT_export_settings_popup", text="", icon='SETTINGS')
 
 def register():
+    bpy.utils.register_class(REXPORT_PT_ExportSettingsPopup)
     # Append the draw function to the top bar editor menus
     bpy.types.TOPBAR_MT_editor_menus.append(draw_topbar_export)
 
 def unregister():
     # Remove the draw function when unregistering
     bpy.types.TOPBAR_MT_editor_menus.remove(draw_topbar_export)
+    bpy.utils.unregister_class(REXPORT_PT_ExportSettingsPopup)

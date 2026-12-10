@@ -79,3 +79,19 @@ class REXPORT_OT_ClearExportPath(Operator):
                 overrides.override_pre_scale = False
                 overrides.override_single_mesh = False
         return {'FINISHED'}
+
+
+classes = (
+    REXPORT_OT_SelectByName,
+    REXPORT_OT_ClearExportPath,
+)
+
+
+def register():
+    for cls in classes:
+        bpy.utils.register_class(cls)
+
+
+def unregister():
+    for cls in reversed(classes):
+        bpy.utils.unregister_class(cls)

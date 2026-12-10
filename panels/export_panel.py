@@ -306,5 +306,18 @@ class REXPORT_PT_CollectionExportPath(Panel):
         layout.operator("rexport.clear_all_overrides", text="Clear All Overrides", icon='X')
 
 
+classes = (
+    REXPORT_PT_ExportManager,
+    REXPORT_PT_GlobalExportSettings,
+    REXPORT_PT_CollectionExportPath,
+)
 
 
+def register():
+    for cls in classes:
+        bpy.utils.register_class(cls)
+
+
+def unregister():
+    for cls in reversed(classes):
+        bpy.utils.unregister_class(cls)

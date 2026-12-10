@@ -92,3 +92,18 @@ class RExportPreferences(bpy.types.AddonPreferences):
         box.label(text="    2. TopBar header > RExport")
         box.label(text="    3. Scene Properties > RExport Global Settings")
         box.label(text="    4. Collection Properties > RExport Settings")
+
+
+classes = (
+    RExportPreferences,
+)
+
+
+def register():
+    for cls in classes:
+        bpy.utils.register_class(cls)
+
+
+def unregister():
+    for cls in reversed(classes):
+        bpy.utils.unregister_class(cls)

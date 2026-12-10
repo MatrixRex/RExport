@@ -132,6 +132,7 @@ def on_file_load(dummy1, dummy2=None):
     OverlayManager().clear()
 
 def register():
+    bpy.utils.register_class(REXPORT_OT_overlay_event_watcher)
     if on_file_load not in bpy.app.handlers.load_post:
         bpy.app.handlers.load_post.append(on_file_load)
 
@@ -145,3 +146,4 @@ def unregister():
         bpy.app.timers.unregister(manager._check_timeouts)
     if on_file_load in bpy.app.handlers.load_post:
         bpy.app.handlers.load_post.remove(on_file_load)
+    bpy.utils.unregister_class(REXPORT_OT_overlay_event_watcher)

@@ -709,3 +709,20 @@ class REXPORT_OT_CopyTextures(Operator):
             
         return {'FINISHED'}
 
+
+classes = (
+    REXPORT_OT_Export,
+    REXPORT_OT_OpenExportFolder,
+    REXPORT_OT_ClearAllOverrides,
+    REXPORT_OT_CopyTextures,
+)
+
+
+def register():
+    for cls in classes:
+        bpy.utils.register_class(cls)
+
+
+def unregister():
+    for cls in reversed(classes):
+        bpy.utils.unregister_class(cls)

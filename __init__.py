@@ -11,18 +11,30 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 
-from . import auto_load, properties
+from . import preferences, properties
+from .operators import export_operators, pick_folder, select_operators
+from .panels import export_panel, top_bar
+from .ui import manager
 
-auto_load.init()
+# Registration order: preferences and properties first, since operators and panels read them.
+modules = (
+    preferences,
+    properties,
+    manager,
+    export_operators,
+    pick_folder,
+    select_operators,
+    export_panel,
+    top_bar,
+)
 
 
 def register():
-    from .preferences import pre_apply_panel_categories
-    pre_apply_panel_categories()
-    auto_load.register()
-    properties.register_properties()
+    preferences.pre_apply_panel_categories()
+    for module in modules:
+        module.register()
 
 
 def unregister():
-    properties.unregister_properties()
-    auto_load.unregister()
+    for module in reversed(modules):
+        module.unregister()

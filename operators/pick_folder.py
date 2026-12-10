@@ -77,3 +77,18 @@ class REXPORT_OT_pick_folder(bpy.types.Operator):
                 self.report({'ERROR'}, f"Failed to set path: {e}")
                 
         return {'FINISHED'}
+
+
+classes = (
+    REXPORT_OT_pick_folder,
+)
+
+
+def register():
+    for cls in classes:
+        bpy.utils.register_class(cls)
+
+
+def unregister():
+    for cls in reversed(classes):
+        bpy.utils.unregister_class(cls)

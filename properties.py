@@ -311,6 +311,24 @@ class RexExportSettings(PropertyGroup):
     )
 
 
+classes = (
+    RexCollectionExportOverrides,
+    RexExportSettings,
+)
+
+
+def register():
+    for cls in classes:
+        bpy.utils.register_class(cls)
+    register_properties()
+
+
+def unregister():
+    unregister_properties()
+    for cls in reversed(classes):
+        bpy.utils.unregister_class(cls)
+
+
 def register_properties():
     bpy.types.Scene.rex_export_settings = PointerProperty(type=RexExportSettings)
     bpy.types.Collection.rex_export_overrides = PointerProperty(type=RexCollectionExportOverrides)
